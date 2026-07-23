@@ -167,19 +167,3 @@ for async work (Spring Events locally, or a Kafka/SQS listener for the
 processing and notification workers) — a good fit for a system that's
 fundamentally "several coordinated services over one relational store,"
 without requiring a more complex microservices split up front.
-
-## 8. Tradeoffs / what I'd do differently with more time
-
-- Start with Postgres-only filtering (typed columns, indexed) and defer
-  OpenSearch entirely until real usage shows it's needed — avoids standing
-  up a second data store speculatively.
-- Start with a plain state column plus the transitions table before
-  reaching for a state-machine library (e.g. Spring State Machine); only
-  adopt one if the lifecycle grows more states or branches than the diagram
-  above.
-- E-signature provider integration is treated as a pluggable interface
-  behind the `Signing` state rather than committing to a specific vendor
-  now — the actual provider is a later, more product-driven decision.
-- Didn't design multi-tenancy/permissions in depth here (who can see/edit
-  which contracts) — worth a dedicated pass, since for a contract system
-  access control is arguably as important as storage.
